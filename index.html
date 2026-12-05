@@ -373,3 +373,582 @@
       <button class="btn btn-save" onclick="closeModal()">Done</button>
     </div>
   </div>
+
+  <script>
+const RAW_CSV = `DRY STORAGE,Skor : HAR,Case = 4 X 1.36 KG,80.76
+DRY STORAGE,Skor : HAR,Bag = 1.36 KG,20.19
+DRY STORAGE,Oreo Crunch : HAR,Case = 12 X 945 GM,138.76
+DRY STORAGE,Oreo Crunch : HAR,Case = 24 X 450 GM,132.15
+DRY STORAGE,Oreo Crunch : HAR,Bag = 945 GM,11.56
+DRY STORAGE,Oreo Crunch : HAR,Bag = 450GM,5.51
+DRY STORAGE,Syrup : Chocolate : HAR,Case = 2 X 4 LT,50.31
+DRY STORAGE,Syrup : Chocolate : HAR,Jug = 4 LT,25.16
+DRY STORAGE,Syrup : Chocolate : HAR,Litre,6.29
+DRY STORAGE,Syrup : Strawberry : HAR,Case = 2 X 4 LT,43.04
+DRY STORAGE,Syrup : Strawberry : HAR,Jug = 4 LT,21.52
+DRY STORAGE,Syrup : Strawberry : HAR,Litre,5.38
+DRY STORAGE,Syrup : Salted Caramel : HAR,Case = 2 X 4 LT,40.88
+DRY STORAGE,Syrup : Salted Caramel : HAR,Jug = 4 LT,20.44
+DRY STORAGE,Syrup : Salted Caramel : HAR,Litre,5.11
+DRY STORAGE,Hot Banana Peppers : HAR,Case = 4 X 4 LT,37.6
+DRY STORAGE,Hot Banana Peppers : HAR,Case = 1 X 10 LT,23.5
+DRY STORAGE,Hot Banana Peppers : HAR,Case = 2 X 4 LT,18.8
+DRY STORAGE,Hot Banana Peppers : HAR,Jar = 4 LT,9.4
+DRY STORAGE,Hot Banana Peppers : HAR,Litre,2.35
+DRY STORAGE,Sugar : Cinnamon : HAR,Case = 1 x 1 KG,11.45
+DRY STORAGE,Sauce : Bulk Chipotle : HAR,Case = 8 x 1 LT,33.86
+DRY STORAGE,Sauce : Bulk Chipotle : HAR,Bag = 1 LT,4.23
+DRY STORAGE,Sauce : Bulk Garlic Mayo : HAR,Case = 8 x 1 LT,25.19
+DRY STORAGE,Sauce : Bulk Garlic Mayo : HAR,Bag = 1 LT,3.15
+DRY STORAGE,Sauce : Bulk HARV : HAR,Case = 8 x 1 LT,50.67
+DRY STORAGE,Sauce : Bulk HARV : HAR,Case = 2 X 4 LT,50.67
+DRY STORAGE,Sauce : Bulk HARV : HAR,Bag = 1 LT,6.33
+DRY STORAGE,Sauce : Bulk HARV : HAR,Each = 4 LT,25.34
+DRY STORAGE,Sauce : Bulk Buffalo : HAR,Case = 2 X 4 LT,37.43
+DRY STORAGE,Sauce : Bulk Buffalo : HAR,Jug = 4 LT,18.72
+DRY STORAGE,Sauce : Bulk Mayo : HAR,Case = 8 X 2 LT,56.4
+DRY STORAGE,Sauce : Bulk Mayo : HAR,Bag = 2 LT,7.05
+DRY STORAGE,Sauce : Bulk BBQ : HAR,Case = 2 X 4 LT,39.51
+DRY STORAGE,Sauce : Bulk BBQ : HAR,Jug = 4 LT,19.76
+DRY STORAGE,Sauce : Bulk Ghost Pepper Mayo : HAR,Case = 2 X 4 LT,69.2
+DRY STORAGE,Sauce : Bulk Ghost Pepper Mayo : HAR,Jug = 4 LT,34.6
+DRY STORAGE,Dressing : Bulk Ranch : HAR,Case = 2 X 4 LT,46.51
+DRY STORAGE,Dressing : Bulk Ranch : HAR,Jug = 4 LT,23.26
+DRY STORAGE,Sauce : Gravy Mix : HAR,Case = 1 X 24 EA,91.68
+DRY STORAGE,Sauce : Gravy Mix : HAR,Bag,3.82
+DRY STORAGE,Sauce : Bulk Ketchup : HAR,Case = 1 X 11.35 LT,29.45
+DRY STORAGE,Sauce : Bulk Ketchup : HAR,Litre,2.59
+DRY STORAGE,Sauce : Mustard : HAR,Case = 1 X 11.35 LT,21.05
+DRY STORAGE,Relish Bulk : HAR,Case = 4 X 4 LT,50.07
+DRY STORAGE,Relish Bulk : HAR,Pail = 19 LT,59.46
+DRY STORAGE,Relish Bulk : HAR,Jug = 4 LT,12.52
+DRY STORAGE,Jalapeno : HAR,Case = 6 x 3 KG,47.59
+DRY STORAGE,Jalapeno : HAR,Case = 6 X 2 KG,31.73
+DRY STORAGE,Jalapeno : HAR,Each = 3 KG,7.93
+DRY STORAGE,Black Olives : HAR,Case = 12 X 1.6 LT,82.32
+DRY STORAGE,Black Olives : HAR,Case = 6 X 2.84 LT,73.06
+DRY STORAGE,Black Olives : HAR,Case = 10 X 33 OZ,40.11
+DRY STORAGE,Black Olives : HAR,Bag = 60.8 FL OZ,7.71
+DRY STORAGE,Black Olives : HAR,Bag = 33 OZ,4.18
+DRY STORAGE,Black Olives : HAR,Each = 2.84 LT,12.18
+DRY STORAGE,Black Olives : HAR,Each = 1 X 1.6 LT,6.86
+DRY STORAGE,Fry : Oil Blend Canola : HAR,Case = 2 X 8 LT,46.39
+DRY STORAGE,Fry : Oil Blend Canola : HAR,Jug = 1 X 35 LB,46.03
+DRY STORAGE,Fry : Oil Blend Canola : HAR,Each = 8 Litre,20.94
+DRY STORAGE,Black Pepper Ground : HAR,Jug = 2.1 KG,74.45
+DRY STORAGE,Black Pepper Ground : HAR,KGram,35.45
+DRY STORAGE,Cnd : Salt : Bulk : HAR,Case = 1 X 20 KG,11.29
+DRY STORAGE,Sauce : Bulk Hot Honey : HAR,Case = 8 x 1 LT,62.8
+DRY STORAGE,Sauce : Bulk Hot Honey : HAR,Bag = 1 LT,7.85
+DRY STORAGE,Syrup : Peach : HAR,Case = 6 x 1.89 LT,142.63
+DRY STORAGE,Syrup : Peach : HAR,Case = 4 X 2 LT,100.62
+DRY STORAGE,Syrup : Peach : HAR,Jug = 2 LT,25.16
+DRY STORAGE,Syrup : Peach : HAR,Jug = 1.89 L,23.77
+DRY STORAGE,Syrup : Peach : HAR,1 Litre,12.58
+DRY STORAGE,Nerds Candy : HAR,Case = 1 X 3 KG,0
+DRY STORAGE,Syrup : Blue Raspberry : HAR,Case = 6 x 1.89 LT,126.7
+DRY STORAGE,Syrup : Blue Raspberry : HAR,Jug = 1.89 L,21.12
+DRY STORAGE,Syrup : Blue Raspberry : HAR,1 Litre,11.17
+DRY STORAGE,Vinegar : White : HAR,Each = 5 LT,2.85
+DRY STORAGE,Vinegar : White : HAR,Litre,0.57
+DRY STORAGE,Stuffing Mix : HAR,Case = 12 X 900 GM,0
+DRY STORAGE,Stuffing Mix : HAR,Case = 10 X 1 LB,0
+DRY STORAGE,Stuffing Mix : HAR,Case = 1 X 1 LB,0
+DRY STORAGE,Sugar : Maple Flavoured : HAR,Case = 1 x 1 KG,14.28
+FREEZER,Burger : Original : HAR,Case = 120 EA,121.58
+FREEZER,Burger : Original : HAR,Bag = 60 EA,60.79
+FREEZER,Burger : Original : HAR,Stack = 12 EA (Original),12.16
+FREEZER,Burger : Original : HAR,Patty,1.01
+FREEZER,Burger : Angus : HAR,Case = 1 X 80 EA,133.65
+FREEZER,Burger : Angus : HAR,Bag = 40 EA,66.83
+FREEZER,Burger : Angus : HAR,Stack = 5 EA (Angus),8.35
+FREEZER,Burger : Angus : HAR,Patty,1.67
+FREEZER,Fry : Fries : HAR,Case = 6 X 5 LB,34.75
+FREEZER,Fry : Fries : HAR,Case = 6 X 4.5 LB,31.27
+FREEZER,Fry : Fries : HAR,Bag = 5 LB,5.79
+FREEZER,Fry : Fries : HAR,Bag = 4.5 LB,5.21
+FREEZER,Fry : Fries : HAR,LB,1.16
+FREEZER,Cheese Curds : HAR,Case = 1 X 125 EA,127.02
+FREEZER,Cheese Curds : HAR,Bag,1.02
+FREEZER,Turnover Apple : HAR,Case = 1 X 80 EA,36.44
+FREEZER,Turnover Apple : HAR,Tray = 10 EA,4.56
+FREEZER,Turnover Apple : HAR,Each,0.46
+FREEZER,Pickle : Breaded Spears : HAR,Case = 6 X 4 LB,66.04
+FREEZER,Pickle : Breaded Spears : HAR,Bag = 4 LB,11.01
+FREEZER,Pickle : Breaded Spears : HAR,DF Pickle (HAR),0.25
+FREEZER,Burger : Veggie : HAR,Case = 1 X 48 EA,49.46
+FREEZER,Burger : Veggie : HAR,Stack = 8 EA (Veggie),8.24
+FREEZER,Burger : Veggie : HAR,Patty,1.03
+FREEZER,Burger : Jr : HAR,Case = 96 EA,57.59
+FREEZER,Burger : Jr : HAR,Stack = 12 EA,7.2
+FREEZER,Burger : Jr : HAR,Patty,0.6
+FREEZER,Chicken : Strips : HAR,Case = 6 X 2 KG,146.32
+FREEZER,Chicken : Strips : HAR,Bag = 2 KG,24.39
+FREEZER,Chicken : Strips : HAR,Chkn STRIP HAR,0.77
+FREEZER,Chicken : Crispy : HAR,Case = 6 X 2 KG,162.57
+FREEZER,Chicken : Crispy : HAR,Bag = 2 KG,27.1
+FREEZER,Chicken : Crispy : HAR,Crispy Chicken Breast (HAR),1.87
+FREEZER,Chicken : Nugget : HAR,Case = 6 X 2 KG,148.43
+FREEZER,Chicken : Nugget : HAR,Bag = 2 KG,24.74
+FREEZER,Chicken : Nugget : HAR,Chicken Nugget HAR,0.34
+FREEZER,Hot Dog : HAR,Case = 4 X 2.72 KG,96.21
+FREEZER,Hot Dog : HAR,Case = 2 x 2.72 KG,48.1
+FREEZER,Hot Dog : HAR,Bag = 2.72 KG,24.05
+FREEZER,Hot Dog : HAR,Jumbo Hot Dog,0.66
+FREEZER,Bacon : HAR,Case = 5 X 200 EA,324.21
+FREEZER,Bacon : HAR,Case = 10 X 100 EA,324.21
+FREEZER,Bacon : HAR,Pack = 200 EA,64.84
+FREEZER,Bacon : HAR,Pack = 100 EA,32.42
+FREEZER,Bacon : HAR,Slice,0.32
+FREEZER,Chicken : JR : HAR,Case = 6 x 34 EA,95.38
+FREEZER,Chicken : JR : HAR,Bag = 34 EA,15.9
+FREEZER,Chicken : JR : HAR,JR Chicken = 1 EA,0.47
+FREEZER,Chicken : Grilled : HAR,Case = 6 X 2 KG,176.46
+FREEZER,Chicken : Grilled : HAR,Case = 5 X 2 KG,147.05
+FREEZER,Chicken : Grilled : HAR,Bag = 2 KG,29.41
+FREEZER,Chicken : Grilled : HAR,KGram,14.71
+FREEZER,Chicken : Grilled : HAR,Grill Chicken Breast (HAR) = 1 EA,1.73
+FREEZER,Tortilla : Flour 12in : HAR,Case = 12 X 12 EA,49.22
+FREEZER,Tortilla : Flour 12in : HAR,Pack = 12,4.1
+FREEZER,Tortilla : Flour 12in : HAR,Each,0.34
+FREEZER,Fry : Onion Rings Prt : HAR,Case = 1 X 60 EA,41.68
+FREEZER,Fry : Onion Rings Prt : HAR,Bag,0.69
+FREEZER,Mini Donut : HAR,Case = 6 X 70 EA,49.14
+FREEZER,Mini Donut : HAR,Box = 70 EA,8.19
+FREEZER,Mini Donut : HAR,Each,0.12
+FREEZER,Bun : Multigrain : HAR,Case = 6 x 12 EA,30.84
+FREEZER,Bun : Multigrain : HAR,Bag = 12 EA,5.14
+FREEZER,Bun : Multigrain : HAR,Bun,0.43
+FREEZER,Turnover Blueberry : HAR,Case = 1 X 80 EA,0
+FREEZER,Turnover Blueberry : HAR,Tray = 10 EA,0
+FREEZER,Turnover Blueberry : HAR,Each,0
+Dry Storage #2,BIB : 7UP : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Brisk Iced Tea : HAR,Case = 12 LT,35.88
+Dry Storage #2,BIB : Diet Pepsi : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Dr. Pepper : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Pepsi : HAR,Case = 20 LT,57.09
+Dry Storage #2,BIB : Rootbeer : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Pepsi Zero : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Brisk Lemonade : HAR,Case = 12 LT,35.88
+Dry Storage #2,BIB : Brisk Lemonade : HAR,1 Litre,2.99
+Dry Storage #2,BIB : Cream Soda : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Cream Soda : HAR,1 Litre,2.86
+Dry Storage #2,Syrup : Liquid Sugar Base : HAR,Case = 12 LT,35.88
+Dry Storage #2,Syrup : Liquid Sugar Base : HAR,Case = 1 X 12 LT,35.88
+Dry Storage #2,Syrup : Liquid Sugar Base : HAR,Litre,2.99
+Dry Storage #2,BIB : Orange : HAR,Case = 12 LT,34.29
+Dry Storage #2,BIB : Orange : HAR,1 Litre,2.86
+FRIDGE,Tortilla : Flour 12in : HAR,Case = 12 X 12 EA,49.22
+FRIDGE,Tortilla : Flour 12in : HAR,Pack = 12,4.1
+FRIDGE,Tortilla : Flour 12in : HAR,Each,0.34
+FRIDGE,Cheese Curds : HAR,Case = 1 X 125 EA,127.02
+FRIDGE,Cheese Curds : HAR,Bag,1.02
+FRIDGE,Bacon : HAR,Case = 5 X 200 EA,324.21
+FRIDGE,Bacon : HAR,Case = 10 X 100 EA,324.21
+FRIDGE,Bacon : HAR,Pack = 200 EA,64.84
+FRIDGE,Bacon : HAR,Pack = 100 EA,32.42
+FRIDGE,Bacon : HAR,Slice,0.32
+FRIDGE,Cheese : Marble Cheddar Shredded : HAR,Case = 4 X 2.5 KG,130.07
+FRIDGE,Cheese : Marble Cheddar Shredded : HAR,Bag = 2.5 KG,32.52
+FRIDGE,Bottle : Dole Orange Juice : HAR,Case = 12 EA,15.94
+FRIDGE,Bottle : Dole Orange Juice : HAR,Each,1.33
+FRIDGE,Bottle : Dole Apple Juice : HAR,Case = 12 EA,15.94
+FRIDGE,Bottle : Dole Apple Juice : HAR,Each,1.33
+FRIDGE,Red Bull : HAR,Case = 1 X 24 EA,53.1
+FRIDGE,Red Bull : HAR,Can,2.21
+FRIDGE,Red Bull Watermelon : HAR,Case = 1 X 24 EA,53.1
+FRIDGE,Red Bull Watermelon : HAR,Can,2.21
+FRIDGE,Red Bull Peach : HAR,Case = 1 X 24 EA,53.1
+FRIDGE,Red Bull Peach : HAR,Can,2.21
+FRIDGE,Can : Bubly Lime : HAR,Case = 12 EA,12.91
+FRIDGE,Can : Bubly Lime : HAR,Can,1.08
+FRIDGE,Box : Apple Juice : HAR,Case = 32 EA,17.03
+FRIDGE,Box : Apple Juice : HAR,Case = 30 EA,15.97
+FRIDGE,Box : Apple Juice : HAR,Each,0.53
+FRIDGE,Bottle : Aquafina Water : HAR,Case = 1 X 24 EA,6.92
+FRIDGE,Bottle : Aquafina Water : HAR,Each,0.29
+FRIDGE,Milk : Chocolate ToGo : HAR,Case = 24 EA,25.79
+FRIDGE,Milk : Chocolate ToGo : HAR,Each,1.07
+FRIDGE,Milk : White To Go : HAR,Case = 1 X 24 EA,25.8
+FRIDGE,Milk : White To Go : HAR,Each,1.08
+FRIDGE,Creamers : HAR,Case = 2 X 160 EA,23.11
+FRIDGE,Creamers : HAR,Bag = 160 EA,11.56
+FRIDGE,Milkettes : HAR,Case = 4 X 160 EA,23.96
+FRIDGE,Milkettes : HAR,Bag = 160 EA,5.99
+FRIDGE,Chicken : Grilled : HAR,Case = 6 X 2 KG,176.46
+FRIDGE,Chicken : Grilled : HAR,Case = 5 X 2 KG,147.05
+FRIDGE,Chicken : Grilled : HAR,Bag = 2 KG,29.41
+FRIDGE,Chicken : Grilled : HAR,KGram,14.71
+FRIDGE,Chicken : Grilled : HAR,Grill Chicken Breast (HAR) = 1 EA,1.73
+FRIDGE,Burger : Veggie : HAR,Case = 1 X 48 EA,49.46
+FRIDGE,Burger : Veggie : HAR,Stack = 8 EA (Veggie),8.24
+FRIDGE,Burger : Veggie : HAR,Patty,1.03
+FRIDGE,Burger : Jr : HAR,Case = 96 EA,57.59
+FRIDGE,Burger : Jr : HAR,Stack = 12 EA,7.2
+FRIDGE,Burger : Jr : HAR,Patty,0.6
+FRIDGE,Burger : Angus : HAR,Case = 1 X 80 EA,133.65
+FRIDGE,Burger : Angus : HAR,Bag = 40 EA,66.83
+FRIDGE,Burger : Angus : HAR,Stack = 5 EA (Angus),8.35
+FRIDGE,Burger : Angus : HAR,Patty,1.67
+FRIDGE,Burger : Original : HAR,Case = 120 EA,121.58
+FRIDGE,Burger : Original : HAR,Bag = 60 EA,60.79
+FRIDGE,Burger : Original : HAR,Stack = 12 EA (Original),12.16
+FRIDGE,Burger : Original : HAR,Patty,1.01
+FRIDGE,Pickles : HAR,Pail = 19 LT,45.36
+FRIDGE,Milkshake Mix : HAR,Case = 2 X 10 LT,56.22
+FRIDGE,Milkshake Mix : HAR,Bag = 10 LT,28.11
+FRIDGE,Hot Dog : HAR,Case = 4 X 2.72 KG,96.21
+FRIDGE,Hot Dog : HAR,Case = 2 x 2.72 KG,48.1
+FRIDGE,Hot Dog : HAR,Bag = 2.72 KG,24.05
+FRIDGE,Hot Dog : HAR,Jumbo Hot Dog,0.66
+FRIDGE,Cucumber : HAR,Case = 12 X 1 EA,13.08
+FRIDGE,Cucumber : HAR,Each,1.09
+FRIDGE,Carrots Large : HAR,Bag = 10 LB,12.7
+FRIDGE,Lettuce : Iceberg Shredded : HAR,Case = 4 X 5 LB,77.73
+FRIDGE,Lettuce : Iceberg Shredded : HAR,Bag = 5 LB,19.43
+FRIDGE,Lettuce : Vision Greens Salad Mix : HAR,Case = 3 X 1 LB,22.43
+FRIDGE,Lettuce : Vision Greens Salad Mix : HAR,Bag = 1 LB,7.48
+FRIDGE,Onions Diced : HAR,Case = 2 X 5 LB,21.18
+FRIDGE,Onions Diced : HAR,Bag = 5 LB,10.59
+FRIDGE,Tomatoes : 6x6 : HAR,Case = 1 X 25 LB,97.64
+FRIDGE,Tomatoes : 6x6 : HAR,Case = 2 X 5 LB,39.06
+FRIDGE,Tomatoes : 6x6 : HAR,Each = 5 LB,19.53
+FRIDGE,Tomatoes : 6x6 : HAR,LB,3.91
+FRIDGE,Cheese : Processed Cheddar : HAR,Case = 8 X 2 KG,196.42
+FRIDGE,Cheese : Processed Cheddar : HAR,Sleeve = 120 slices,24.55
+FRIDGE,Cheese : Processed Cheddar : HAR,Slice = 16.7 GM,0.21
+FRIDGE,Cheese : Processed Swiss : HAR,Case = 2 X 2 KG,61.12
+FRIDGE,Cheese : Processed Swiss : HAR,Processed Swiss Slice,0.23
+FRIDGE,Cucumber : SWI,Case = 12 X 1 EA,0
+FRIDGE,Cucumber : SWI,Case = 1 X 6 EA,0
+FRIDGE,Cucumber : SWI,Each,0
+FRIDGE,Carrots Large : SWI,Case = 1 X 50 LB,0
+FRIDGE,Carrots Large : SWI,Case = 10 X 5 LB,0
+FRIDGE,Carrots Large : SWI,LB,0
+FRIDGE,Carrots Large : SWI,Each = 1 X 5 LB,0
+FRIDGE,Carrots Large : SWI,Each = 1 X 10 LB,0
+Items not assigned to a storage location,Lettuce : Vision Greens Salad Mix : SWI,Case = 3 X 1 LB,0
+Items not assigned to a storage location,Lettuce : Vision Greens Salad Mix : SWI,Case = 4 X 5 LB,0
+Items not assigned to a storage location,Lettuce : Vision Greens Salad Mix : SWI,Case = 2 X 1.5 LB,0
+Items not assigned to a storage location,Lettuce : Vision Greens Salad Mix : SWI,Bag = 1.5 LB,0
+Items not assigned to a storage location,Lettuce : Vision Greens Salad Mix : SWI,LB,0
+Items not assigned to a storage location,Tomatoes : 6x6 : SWI,Case = 1 X 11.4 KG,0
+Items not assigned to a storage location,Tomatoes : 6x6 : SWI,Each = 1KG,0
+Items not assigned to a storage location,Sauce : Cranberry : HAR,Case = 6 x 2.45 LT,0
+Items not assigned to a storage location,Sauce : Cranberry : HAR,Jug = 2.45 LT,0
+Items not assigned to a storage location,Sauce : Cranberry : HAR,Litre,0
+Items not assigned to a storage location,TEST Sauce : Cheese : HAR,Case = 6 X 2.84 LT,0
+Items not assigned to a storage location,TEST Sauce : Cheese : HAR,Case = 5 X 2 KG,0
+Items not assigned to a storage location,TEST Sauce : Cheese : HAR,Bag = 2 KG,0
+Items not assigned to a storage location,TEST Sauce : Cheese : HAR,Each = 2.84 LT,0
+Items not assigned to a storage location,Btl : Corona Cero : HAR,Case = 24 EA,0
+Items not assigned to a storage location,Btl : Corona Cero : HAR,Each,0
+Items not assigned to a storage location,Sugar : Splenda : HAR,Case = 1 X 2000 EA,0
+Items not assigned to a storage location,Sugar : Splenda : HAR,Each,0
+Line/Kitchen,Sauce : Prt Mayo : HAR,Case = 1 X 200 EA,25.54
+Line/Kitchen,Sauce : Prt Mayo : HAR,Each,0.13
+Line/Kitchen,Cnd : Pepper Pks : HAR,Case = 6 x 1000 ea,44.47
+Line/Kitchen,Cnd : Pepper Pks : HAR,Bag = 1000 EA,7.41
+Line/Kitchen,Cnd : Sweet & Low Pks : HAR,Case = 3 X 1000 EA,32.32
+Line/Kitchen,Cnd : Sweet & Low Pks : HAR,Bag = 1000 EA,10.77
+Line/Kitchen,Sugar : White Gran : HAR,Case = 10 X 2 KG,37.73
+Line/Kitchen,Sugar : White Gran : HAR,Bag = 2 KG,3.77
+Line/Kitchen,Cnd : Salt Pks : HAR,Case = 6 x 1000 ea,27.37
+Line/Kitchen,Cnd : Salt Pks : HAR,Bag = 1000 EA,4.56
+Line/Kitchen,Cnd : Prt Vinegar : HAR,Case = 1 X 500 EA,18.74
+Line/Kitchen,Cnd : Prt Vinegar : HAR,Each,0.04
+Line/Kitchen,Cnd : Prt Ketchup : HAR,Case = 1 X 1500 EA,47.27
+Line/Kitchen,Cnd : Prt Ketchup : HAR,Each,0.03
+Line/Kitchen,Dressing : Prt Ranch : HAR,Case = 1 x 160 EA,44.3
+Line/Kitchen,Dressing : Prt Ranch : HAR,Case = 1 X 100 EA,27.69
+Line/Kitchen,Dressing : Prt Ranch : HAR,Flat = 32 EA,8.86
+Line/Kitchen,Dressing : Prt Ranch : HAR,Flat = 20 EA,5.54
+Line/Kitchen,Dressing : Prt Ranch : HAR,Each,0.28
+Line/Kitchen,Dressing : Prt Italian : HAR,Case = 200 EA,38.08
+Line/Kitchen,Dressing : Prt Italian : HAR,Flat = 100 EA,19.04
+Line/Kitchen,Dressing : Prt Italian : HAR,Each,0.19
+Line/Kitchen,Dressing : Prt Balsamic : HAR,Case = 120 EA,38.36
+Line/Kitchen,Dressing : Prt Balsamic : HAR,Flat = 60 EA,19.18
+Line/Kitchen,Dressing : Prt Balsamic : HAR,Each,0.32
+Line/Kitchen,Sauce : Prt Sweet n Sour : HAR,Case = 1 x 160 EA,33.84
+Line/Kitchen,Sauce : Prt Sweet n Sour : HAR,Case = 1 X 100 EA,21.15
+Line/Kitchen,Sauce : Prt Sweet n Sour : HAR,Flat = 32 EA,6.77
+Line/Kitchen,Sauce : Prt Sweet n Sour : HAR,Flat = 20 EA,4.23
+Line/Kitchen,Sauce : Prt Sweet n Sour : HAR,Each,0.21
+Line/Kitchen,Sauce : Prt Honey Mustard : HAR,Case = 1 x 160 EA,41
+Line/Kitchen,Sauce : Prt Honey Mustard : HAR,Case = 1 X 100 EA,25.63
+Line/Kitchen,Sauce : Prt Honey Mustard : HAR,Flat = 32 EA,8.2
+Line/Kitchen,Sauce : Prt Honey Mustard : HAR,Flat = 20 EA,5.13
+Line/Kitchen,Sauce : Prt Honey Mustard : HAR,Each,0.26
+Line/Kitchen,Sauce : Prt Ghost Pepper : HAR,Case = 1 x 160 EA,49.53
+Line/Kitchen,Sauce : Prt Ghost Pepper : HAR,Case = 1 X 100 EA,30.96
+Line/Kitchen,Sauce : Prt Ghost Pepper : HAR,Flat = 32 EA,9.91
+Line/Kitchen,Sauce : Prt Ghost Pepper : HAR,Flat = 20 EA,6.19
+Line/Kitchen,Sauce : Prt Ghost Pepper : HAR,Each,0.31
+Line/Kitchen,Sauce : Prt BBQ : HAR,Case = 1 x 160 EA,33.57
+Line/Kitchen,Sauce : Prt BBQ : HAR,Flat = 32 EA,6.71
+Line/Kitchen,Sauce : Prt BBQ : HAR,Each,0.21
+Line/Kitchen,Dressing : Prt Caesar : HAR,Case = 200 EA,37.44
+Line/Kitchen,Dressing : Prt Caesar : HAR,Flat = 100 EA,18.72
+Line/Kitchen,Dressing : Prt Caesar : HAR,Each,0.19
+Line/Kitchen,Sauce : Prt Garlic Dill : HAR,Case = 1 x 160 EA,47.94
+Line/Kitchen,Sauce : Prt Garlic Dill : HAR,Case = 1 X 100 EA,29.96
+Line/Kitchen,Sauce : Prt Garlic Dill : HAR,Flat = 32 EA,9.59
+Line/Kitchen,Sauce : Prt Garlic Dill : HAR,Flat = 20 EA,5.99
+Line/Kitchen,Sauce : Prt Garlic Dill : HAR,Each,0.3
+Line/Kitchen,Sauce : Prt Sweet Heat : HAR,Case = 1 x 160 EA,37.99
+Line/Kitchen,Sauce : Prt Sweet Heat : HAR,Case = 1 X 100 EA,23.74
+Line/Kitchen,Sauce : Prt Sweet Heat : HAR,Flat = 32 EA,7.6
+Line/Kitchen,Sauce : Prt Sweet Heat : HAR,Flat = 20 EA,4.75
+Line/Kitchen,Sauce : Prt Sweet Heat : HAR,Each,0.24
+Line/Kitchen,Milk : Chocolate ToGo : HAR,Case = 24 EA,25.79
+Line/Kitchen,Milk : Chocolate ToGo : HAR,Each,1.07
+Line/Kitchen,Stuffing Mix : HAR,Case = 12 X 900 GM,0
+Line/Kitchen,Stuffing Mix : HAR,Case = 10 X 1 LB,0
+Line/Kitchen,Stuffing Mix : HAR,Case = 1 X 1 LB,0
+Line/Kitchen,Milk : White To Go : HAR,Case = 1 X 24 EA,25.8
+Line/Kitchen,Milk : White To Go : HAR,Each,1.08
+Line/Kitchen,Bottle : Dole Apple Juice : HAR,Case = 12 EA,15.94
+Line/Kitchen,Bottle : Dole Apple Juice : HAR,Each,1.33
+Line/Kitchen,Bottle : Dole Orange Juice : HAR,Case = 12 EA,15.94
+Line/Kitchen,Bottle : Dole Orange Juice : HAR,Each,1.33
+Line/Kitchen,Box : Apple Juice : HAR,Case = 32 EA,17.03
+Line/Kitchen,Box : Apple Juice : HAR,Case = 30 EA,15.97
+Line/Kitchen,Box : Apple Juice : HAR,Each,0.53
+Line/Kitchen,Bottle : Aquafina Water : HAR,Case = 1 X 24 EA,6.92
+Line/Kitchen,Bottle : Aquafina Water : HAR,Each,0.29
+Line/Kitchen,Coffee : HAR,Case = 64 X 2.5 OZ,99.74
+Line/Kitchen,Coffee : HAR,Each,1.56
+Line/Kitchen,Cnd : Sugar Pks : HAR,Case = 1 X 2000 EA,28.67
+Line/Kitchen,Tea : Orange Pekoe : HAR,Case = 5 X 100 EA,30.18
+Line/Kitchen,Tea : Orange Pekoe : HAR,Box = 100 EA,6.04
+Line/Kitchen,Bun : Hot Dog : HAR,Bag = 6 EA,2.28
+Line/Kitchen,Bun : Hot Dog : HAR,Bun,0.38
+Line/Kitchen,Bun : Junior : HAR,Case = 8 EA,1.21
+Line/Kitchen,Bun : Junior : HAR,Bag = 12 EA,1.82
+Line/Kitchen,Bun : Junior : HAR,Bun,0.15
+Line/Kitchen,Bun : Multigrain : HAR,Case = 6 x 12 EA,30.84
+Line/Kitchen,Bun : Multigrain : HAR,Bag = 12 EA,5.14
+Line/Kitchen,Bun : Multigrain : HAR,Bun,0.43
+Line/Kitchen,Bun : Original : HAR,Bag = 12 EA,3.07
+Line/Kitchen,Bun : Original : HAR,Bun,0.26
+Walk In Fridge #1,Mini Donut : HAR,Case = 6 X 70 EA,49.14
+Walk In Fridge #1,Mini Donut : HAR,Box = 70 EA,8.19
+Walk In Fridge #1,Mini Donut : HAR,Each,0.12
+Walk In Fridge #1,Chicken : Crispy : HAR,Case = 6 X 2 KG,162.57
+Walk In Fridge #1,Chicken : Crispy : HAR,Bag = 2 KG,27.1
+Walk In Fridge #1,Chicken : Crispy : HAR,Crispy Chicken Breast (HAR),1.87
+Walk In Fridge #1,Chicken : Strips : HAR,Case = 6 X 2 KG,146.32
+Walk In Fridge #1,Chicken : Strips : HAR,Bag = 2 KG,24.39
+Walk In Fridge #1,Chicken : Strips : HAR,Chkn STRIP HAR,0.77
+Walk In Fridge #1,Chicken : JR : HAR,Case = 6 x 34 EA,95.38
+Walk In Fridge #1,Chicken : JR : HAR,Bag = 34 EA,15.9
+Walk In Fridge #1,Chicken : JR : HAR,JR Chicken = 1 EA,0.47
+Walk In Fridge #1,Chicken : Nugget : HAR,Case = 6 X 2 KG,148.43
+Walk In Fridge #1,Chicken : Nugget : HAR,Bag = 2 KG,24.74
+Walk In Fridge #1,Chicken : Nugget : HAR,Chicken Nugget HAR,0.34
+Walk In Fridge #1,Fry : Fries : HAR,Case = 6 X 5 LB,34.75
+Walk In Fridge #1,Fry : Fries : HAR,Case = 6 X 4.5 LB,31.27
+Walk In Fridge #1,Fry : Fries : HAR,Bag = 5 LB,5.79
+Walk In Fridge #1,Fry : Fries : HAR,Bag = 4.5 LB,5.21
+Walk In Fridge #1,Fry : Fries : HAR,LB,1.16
+Walk In Fridge #1,Fry : Onion Rings Prt : HAR,Case = 1 X 60 EA,41.68
+Walk In Fridge #1,Fry : Onion Rings Prt : HAR,Bag,0.69
+Walk In Fridge #1,Pickle : Breaded Spears : HAR,Case = 6 X 4 LB,66.04
+Walk In Fridge #1,Pickle : Breaded Spears : HAR,Bag = 4 LB,11.01
+Walk In Fridge #1,Pickle : Breaded Spears : HAR,DF Pickle (HAR),0.25
+Walk In Fridge #1,Jalapeno Coins : HAR,Case = 2 X 2.27 KG,0
+Walk In Fridge #1,Jalapeno Coins : HAR,Bag = 2.27 Kg,0`;
+const STORAGE_KEY = 'harveys_inv_counts_v1';
+const SAVED_LOCS_KEY = 'harveys_inv_saved_locs_v1';
+const items = RAW_CSV.trim().split('\n').map((line, index) => {
+const parts = line.split(',');
+return {
+id: index,
+location: parts[0],
+item: parts[1],
+pack: parts[2],
+price: parseFloat(parts[3]) || 0
+};
+});
+let lastKey = '';
+items.forEach(row => {
+const key = ${row.location}||${row.item};
+row.isFirst = key !== lastKey;
+lastKey = key;
+});
+const locations = [...new Set(items.map(i => i.location))];
+let activeLocation = locations[0];
+let counts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let savedLocations = JSON.parse(localStorage.getItem(SAVED_LOCS_KEY) || '{}');
+function formatCurrency(num) {
+return '$' + num.toFixed(2);
+}
+function renderTabs() {
+const container = document.getElementById('locationTabs');
+container.innerHTML = '';
+locations.forEach(loc => {
+const btn = document.createElement('button');
+btn.className = 'tab-btn' + (loc === activeLocation ? ' active' : '') + (savedLocations[loc] ? ' saved' : '');
+const label = loc === 'Items not assigned to a storage location' ? 'Unassigned' : loc;
+btn.innerHTML = <span class="status-dot"></span> ${label};
+btn.onclick = () => {
+activeLocation = loc;
+document.getElementById('searchInput').value = '';
+renderTabs();
+renderTable();
+};
+container.appendChild(btn);
+});
+}
+function renderTable() {
+const tbody = document.getElementById('inventoryBody');
+const query = document.getElementById('searchInput').value.toLowerCase();
+tbody.innerHTML = '';
+const filtered = items.filter(i =>
+i.location === activeLocation &&
+(i.item.toLowerCase().includes(query) || i.pack.toLowerCase().includes(query))
+);
+filtered.forEach(row => {
+const qty = counts[row.id] !== undefined ? counts[row.id] : '';
+const rowTotal = (parseFloat(qty) || 0) * row.price;
+const isCase = row.pack.toLowerCase().startsWith('case');
+const tr = document.createElement('tr');
+if (row.isFirst) tr.className = 'item-start';
+tr.innerHTML = `
+${row.item}
+${row.pack}
+${formatCurrency(row.price)}
+${formatCurrency(rowTotal)}
+`;
+tbody.appendChild(tr);
+});
+updateTotals();
+}
+function stepCount(id, delta) {
+const current = parseFloat(counts[id]) || 0;
+const next = Math.max(0, +(current + delta).toFixed(2));
+counts[id] = next === 0 ? '' : next;
+document.getElementById(input-${id}).value = counts[id];
+persistAndRefreshRow(id);
+}
+function updateCount(id, val) {
+counts[id] = val === '' ? '' : parseFloat(val);
+persistAndRefreshRow(id);
+}
+function persistAndRefreshRow(id) {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
+const item = items[id];
+const rowTotal = (parseFloat(counts[id]) || 0) * item.price;
+document.getElementById(total-${id}).textContent = formatCurrency(rowTotal);
+updateTotals();
+}
+function updateTotals() {
+let locTotal = 0;
+let grandTotal = 0;
+items.forEach(item => {
+const qty = parseFloat(counts[item.id]) || 0;
+const val = qty * item.price;
+grandTotal += val;
+if (item.location === activeLocation) locTotal += val;
+});
+document.getElementById('locationSubtotal').textContent = ${formatCurrency(locTotal)} CAD;
+document.getElementById('grandTotalDisplay').textContent = ${formatCurrency(grandTotal)} CAD;
+const savedNum = Object.keys(savedLocations).filter(k => savedLocations[k]).length;
+document.getElementById('savedCountDisplay').textContent = ${savedNum} / ${locations.length};
+}
+function showToast(msg) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+setTimeout(() => t.classList.remove('show'), 2200);
+}
+function saveCurrentLocation() {
+savedLocations[activeLocation] = true;
+localStorage.setItem(SAVED_LOCS_KEY, JSON.stringify(savedLocations));
+showToast(✓ Saved ${activeLocation});
+const currentIndex = locations.indexOf(activeLocation);
+if (currentIndex < locations.length - 1) {
+activeLocation = locations[currentIndex + 1];
+document.getElementById('searchInput').value = '';
+}
+renderTabs();
+renderTable();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function resetAllData() {
+if (confirm('Clear all entered counts and reset saved location checkmarks?')) {
+counts = {};
+savedLocations = {};
+localStorage.removeItem(STORAGE_KEY);
+localStorage.removeItem(SAVED_LOCS_KEY);
+renderTabs();
+renderTable();
+showToast('All counts cleared');
+}
+}
+function escapeCSV(val) {
+const str = String(val);
+if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+return "${str.replace(/"/g, '""')}";
+}
+return str;
+}
+function exportToGoogleDrive() {
+let csvRows = [
+["INVENTORY COUNT SHEET — HARVEY'S (FOOD & BEVERAGE)", '', '', '', '', ''],
+['Storage Location', 'Item', 'Pack / Unit', 'Each Price (CAD)', 'Count', 'Total Cost (CAD)']
+];
+let grandUnits = 0;
+let grandTotal = 0;
+const locStats = {};
+locations.forEach(l => locStats[l] = { lines: 0, units: 0, value: 0 });
+items.forEach(row => {
+const qty = parseFloat(counts[row.id]) || 0;
+const total = +(qty * row.price).toFixed(2);
+grandUnits += qty;
+grandTotal += total;
+locStats[row.location].lines += 1;
+locStats[row.location].units += qty;
+locStats[row.location].value += total;
+csvRows.push([
+escapeCSV(row.location),
+escapeCSV(row.item),
+escapeCSV(row.pack),
+row.price.toFixed(2),
+qty,
+total.toFixed(2)
+]);
+});
+csvRows.push(['OVERALL TOTAL', '', '', '', grandUnits, grandTotal.toFixed(2)]);
+csvRows.push([]);
+csvRows.push(["INVENTORY VALUE SUMMARY — HARVEY'S (FOOD & BEVERAGE)", '', '', '']);
+csvRows.push(['Storage Location', 'Line Items', 'Total Units Counted', 'Counted Inventory Value (CAD)']);
+locations.forEach(loc => {
+csvRows.push([
+escapeCSV(loc),
+locStats[loc].lines,
+locStats[loc].units,
+locStats[loc].value.toFixed(2)
+]);
+});
+csvRows.push(['OVERALL INVENTORY VALUE', items.length, grandUnits, grandTotal.toFixed(2)]);
+const csvContent = csvRows.map(r => r.join(',')).join('\n');
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const dateStr = new Date().toISOString().slice(0, 10);
+const a = document.createElement('a');
+a.href = url;
+a.download = Harveys_Inventory_Count_${dateStr}.csv;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+document.getElementById('driveModal').classList.add('open');
+}
+function closeModal() {
+document.getElementById('driveModal').classList.remove('open');
+}
+document.getElementById('searchInput').addEventListener('input', renderTable);
+renderTabs();
+renderTable();
