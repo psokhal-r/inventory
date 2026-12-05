@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Harvey's Inventory Count</title>
+  <style>
+    :root {
+      --primary: #d9232e; /* Harvey's Red */
+      --primary-dark: #a81821;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --blue-row: #e0f2fe;
+      --green-badge: #dcfce7;
+      --green-text: #166534;
+      --yellow-input: #fef9c3;
+      --yellow-border: #eab308;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .header-stats {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: rgba(0,0,0,0.2);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .header-stats strong { font-size: 17px; }
+
+    /* Location Tabs */
+    .tabs-container {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .tab-btn .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+    .tab-btn.saved .status-dot { background: #22c55e; }
+    .tab-btn.active.saved .status-dot { background: #86efac; }
+
+    /* Toolbar */
+    .toolbar {
+      max-width: 1100px;
+      margin: 16px auto 10px;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: white;
+    }
+    .loc-summary {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .loc-summary span { color: var(--text); font-weight: 700; }
+
+    /* Table Card */
+    .card {
+      max-width: 1100px;
+      margin: 0 auto 20px;
+      padding: 0 16px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      border-bottom: 2px solid var(--border);
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 15px;
+    }
+    tr.item-start {
+      background-color: var(--blue-row);
+    }
+    tr.item-start td:first-child {
+      font-weight: 700;
+    }
+
+    /* Pack Badges */
+    .pack-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .pack-badge.is-case {
+      background: var(--green-badge);
+      color: var(--green-text);
+      border: 1px solid #86efac;
+    }
+
+    /* iPad-friendly Stepper & Input */
+    .count-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:active { background: #e2e8f0; }
+    .count-input {
+      width: 76px;
+      height: 38px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--yellow-input);
+      border: 2px solid var(--yellow-border);
+      border-radius: 8px;
+      color: #000;
+    }
+    .count-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .price-col, .total-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .total-col { font-weight: 700; }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+    .btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-save {
+      background: var(--success);
+      color: white;
+    }
+    .btn-save:active { opacity: 0.9; }
+    .btn-export {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-reset {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: #1e293b;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal for Google Drive Instructions */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .modal h2 { margin-top: 0; font-size: 20px; }
+    .modal ol { padding-left: 20px; line-height: 1.6; color: #334155; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍔 Harvey's Inventory Count</h1>
+  <div class="header-stats">
+    <div>Saved Sections: <strong id="savedCountDisplay">0 / 7</strong></div>
+    <div>Grand Total: <strong id="grandTotalDisplay">$0.00 CAD</strong></div>
+  </div>
+</header>
+
+<div class="tabs-container" id="locationTabs"></div>
+
+<div class="toolbar">
+  <input type="search" id="searchInput" class="search-box" placeholder="Filter items in this location..." />
+  <div class="loc-summary">
+    Location Subtotal: <span id="locationSubtotal">$0.00 CAD</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 34%;">Item</th>
+          <th style="width: 24%;">Pack / Unit</th>
+          <th style="width: 12%; text-align:right;">Each Price</th>
+          <th style="width: 18%;">Physical Count</th>
+          <th style="width: 12%; text-align:right;">Total Cost</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <button class="btn btn-reset" onclick="resetAllData()">Clear All</button>
+  <div style="display:flex; gap:10px;">
+    <button class="btn btn-save" onclick="saveCurrentLocation()">✓ Save Section & Next</button>
+    <button class="btn btn-export" onclick="exportToGoogleDrive()">📤 Export to Google Drive</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">Section Saved!</div>
+
+<div class="modal-backdrop" id="driveModal">
+  <div class="modal">
+    <h2>✅ Inventory File Downloaded!</h2>
+    <p>Your completed Harvey's Inventory sheet (including all 7 location summaries and grand totals) has been generated.</p>
+    <ol>
+      <li>Tap the <strong>Downloads icon (↓)</strong> in your iPad Safari toolbar (or open the <strong>Files</strong> app).</li>
+      <li>Tap on <strong>Harveys_Inventory_Count.csv</strong>.</li>
+      <li>Tap the <strong>Share icon</strong> in the top corner and select <strong>Google Drive</strong> (or <em>Open in Google Sheets</em>) to upload directly to your Drive folder.</li>
+    </ol>
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="closeModal()">Done</button>
+    </div>
+  </div>
