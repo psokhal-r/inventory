@@ -8,7 +8,7 @@
   <title>Harvey's Inventory Count</title>
   <style>
     :root {
-      --primary: #d9232e; /* Harvey's Red */
+      --primary: #d9232e;
       --primary-dark: #a81821;
       --bg: #f4f5f7;
       --card: #ffffff;
@@ -32,7 +32,6 @@
       padding-bottom: 90px;
     }
 
-    /* Header */
     header {
       background: var(--primary);
       color: white;
@@ -59,7 +58,6 @@
     }
     .header-stats strong { font-size: 17px; }
 
-    /* Location Tabs */
     .tabs-container {
       background: var(--card);
       border-bottom: 1px solid var(--border);
@@ -100,7 +98,6 @@
     .tab-btn.saved .status-dot { background: #22c55e; }
     .tab-btn.active.saved .status-dot { background: #86efac; }
 
-    /* Toolbar */
     .toolbar {
       max-width: 1100px;
       margin: 16px auto 10px;
@@ -127,7 +124,6 @@
     }
     .loc-summary span { color: var(--text); font-weight: 700; }
 
-    /* Table Card */
     .card {
       max-width: 1100px;
       margin: 0 auto 20px;
@@ -137,7 +133,7 @@
       background: var(--card);
       border-radius: 12px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      overflow: hidden;
+      overflow-x: auto;
       border: 1px solid var(--border);
     }
     table {
@@ -167,7 +163,6 @@
       font-weight: 700;
     }
 
-    /* Pack Badges */
     .pack-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -183,7 +178,6 @@
       border: 1px solid #86efac;
     }
 
-    /* iPad-friendly Stepper & Input */
     .count-control {
       display: flex;
       align-items: center;
@@ -227,7 +221,6 @@
     }
     .total-col { font-weight: 700; }
 
-    /* Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -270,7 +263,6 @@
       padding: 10px 14px;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       top: 80px;
@@ -289,7 +281,6 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Modal for Google Drive Instructions */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -373,8 +364,9 @@
       <button class="btn btn-save" onclick="closeModal()">Done</button>
     </div>
   </div>
+</div>
 
-  <script>
+<script>
 const RAW_CSV = `DRY STORAGE,Skor : HAR,Case = 4 X 1.36 KG,80.76
 DRY STORAGE,Skor : HAR,Bag = 1.36 KG,20.19
 DRY STORAGE,Oreo Crunch : HAR,Case = 12 X 945 GM,138.76
@@ -759,196 +751,247 @@ Walk In Fridge #1,Pickle : Breaded Spears : HAR,Bag = 4 LB,11.01
 Walk In Fridge #1,Pickle : Breaded Spears : HAR,DF Pickle (HAR),0.25
 Walk In Fridge #1,Jalapeno Coins : HAR,Case = 2 X 2.27 KG,0
 Walk In Fridge #1,Jalapeno Coins : HAR,Bag = 2.27 Kg,0`;
+
 const STORAGE_KEY = 'harveys_inv_counts_v1';
 const SAVED_LOCS_KEY = 'harveys_inv_saved_locs_v1';
+
 const items = RAW_CSV.trim().split('\n').map((line, index) => {
-const parts = line.split(',');
-return {
-id: index,
-location: parts[0],
-item: parts[1],
-pack: parts[2],
-price: parseFloat(parts[3]) || 0
-};
+  const parts = line.split(',');
+  return {
+    id: index,
+    location: parts[0],
+    item: parts[1],
+    pack: parts[2],
+    price: parseFloat(parts[3]) || 0
+  };
 });
+
 let lastKey = '';
 items.forEach(row => {
-const key = ${row.location}||${row.item};
-row.isFirst = key !== lastKey;
-lastKey = key;
+  const key = `${row.location}||${row.item}`;
+  row.isFirst = key !== lastKey;
+  lastKey = key;
 });
+
 const locations = [...new Set(items.map(i => i.location))];
 let activeLocation = locations[0];
 let counts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let savedLocations = JSON.parse(localStorage.getItem(SAVED_LOCS_KEY) || '{}');
+
 function formatCurrency(num) {
-return '$' + num.toFixed(2);
+  return '$' + num.toFixed(2);
 }
+
 function renderTabs() {
-const container = document.getElementById('locationTabs');
-container.innerHTML = '';
-locations.forEach(loc => {
-const btn = document.createElement('button');
-btn.className = 'tab-btn' + (loc === activeLocation ? ' active' : '') + (savedLocations[loc] ? ' saved' : '');
-const label = loc === 'Items not assigned to a storage location' ? 'Unassigned' : loc;
-btn.innerHTML = <span class="status-dot"></span> ${label};
-btn.onclick = () => {
-activeLocation = loc;
-document.getElementById('searchInput').value = '';
-renderTabs();
-renderTable();
-};
-container.appendChild(btn);
-});
+  const container = document.getElementById('locationTabs');
+  container.innerHTML = '';
+  locations.forEach(loc => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (loc === activeLocation ? ' active' : '') + (savedLocations[loc] ? ' saved' : '');
+    const label = loc === 'Items not assigned to a storage location' ? 'Unassigned' : loc;
+    btn.innerHTML = `<span class="status-dot"></span> ${label}`;
+    btn.onclick = () => {
+      activeLocation = loc;
+      document.getElementById('searchInput').value = '';
+      renderTabs();
+      renderTable();
+    };
+    container.appendChild(btn);
+  });
 }
+
 function renderTable() {
-const tbody = document.getElementById('inventoryBody');
-const query = document.getElementById('searchInput').value.toLowerCase();
-tbody.innerHTML = '';
-const filtered = items.filter(i =>
-i.location === activeLocation &&
-(i.item.toLowerCase().includes(query) || i.pack.toLowerCase().includes(query))
-);
-filtered.forEach(row => {
-const qty = counts[row.id] !== undefined ? counts[row.id] : '';
-const rowTotal = (parseFloat(qty) || 0) * row.price;
-const isCase = row.pack.toLowerCase().startsWith('case');
-const tr = document.createElement('tr');
-if (row.isFirst) tr.className = 'item-start';
-tr.innerHTML = `
-${row.item}
-${row.pack}
-${formatCurrency(row.price)}
-${formatCurrency(rowTotal)}
-`;
-tbody.appendChild(tr);
-});
-updateTotals();
+  const tbody = document.getElementById('inventoryBody');
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  tbody.innerHTML = '';
+
+  const filtered = items.filter(i => 
+    i.location === activeLocation &&
+    (i.item.toLowerCase().includes(query) || i.pack.toLowerCase().includes(query))
+  );
+
+  filtered.forEach(row => {
+    const qty = counts[row.id] !== undefined ? counts[row.id] : '';
+    const rowTotal = (parseFloat(qty) || 0) * row.price;
+    const isCase = row.pack.toLowerCase().startsWith('case');
+
+    const tr = document.createElement('tr');
+    if (row.isFirst) tr.className = 'item-start';
+
+    tr.innerHTML = `
+      <td>${row.item}</td>
+      <td><span class="pack-badge ${isCase ? 'is-case' : ''}">${row.pack}</span></td>
+      <td class="price-col">${formatCurrency(row.price)}</td>
+      <td>
+        <div class="count-control">
+          <button class="step-btn" onclick="stepCount(${row.id}, -1)">−</button>
+          <input type="number" step="any" min="0" inputmode="decimal"
+            class="count-input" id="input-${row.id}"
+            value="${qty}" placeholder="0"
+            oninput="updateCount(${row.id}, this.value)" />
+          <button class="step-btn" onclick="stepCount(${row.id}, 1)">+</button>
+        </div>
+      </td>
+      <td class="total-col" id="total-${row.id}">${formatCurrency(rowTotal)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  updateTotals();
 }
+
 function stepCount(id, delta) {
-const current = parseFloat(counts[id]) || 0;
-const next = Math.max(0, +(current + delta).toFixed(2));
-counts[id] = next === 0 ? '' : next;
-document.getElementById(input-${id}).value = counts[id];
-persistAndRefreshRow(id);
+  const current = parseFloat(counts[id]) || 0;
+  const next = Math.max(0, +(current + delta).toFixed(2));
+  counts[id] = next === 0 ? '' : next;
+  document.getElementById(`input-${id}`).value = counts[id];
+  persistAndRefreshRow(id);
 }
+
 function updateCount(id, val) {
-counts[id] = val === '' ? '' : parseFloat(val);
-persistAndRefreshRow(id);
+  counts[id] = val === '' ? '' : parseFloat(val);
+  persistAndRefreshRow(id);
 }
+
 function persistAndRefreshRow(id) {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
-const item = items[id];
-const rowTotal = (parseFloat(counts[id]) || 0) * item.price;
-document.getElementById(total-${id}).textContent = formatCurrency(rowTotal);
-updateTotals();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(counts));
+  const item = items[id];
+  const rowTotal = (parseFloat(counts[id]) || 0) * item.price;
+  document.getElementById(`total-${id}`).textContent = formatCurrency(rowTotal);
+  updateTotals();
 }
+
 function updateTotals() {
-let locTotal = 0;
-let grandTotal = 0;
-items.forEach(item => {
-const qty = parseFloat(counts[item.id]) || 0;
-const val = qty * item.price;
-grandTotal += val;
-if (item.location === activeLocation) locTotal += val;
-});
-document.getElementById('locationSubtotal').textContent = ${formatCurrency(locTotal)} CAD;
-document.getElementById('grandTotalDisplay').textContent = ${formatCurrency(grandTotal)} CAD;
-const savedNum = Object.keys(savedLocations).filter(k => savedLocations[k]).length;
-document.getElementById('savedCountDisplay').textContent = ${savedNum} / ${locations.length};
+  let locTotal = 0;
+  let grandTotal = 0;
+
+  items.forEach(item => {
+    const qty = parseFloat(counts[item.id]) || 0;
+    const val = qty * item.price;
+    grandTotal += val;
+    if (item.location === activeLocation) locTotal += val;
+  });
+
+  document.getElementById('locationSubtotal').textContent = `${formatCurrency(locTotal)} CAD`;
+  document.getElementById('grandTotalDisplay').textContent = `${formatCurrency(grandTotal)} CAD`;
+
+  const savedNum = Object.keys(savedLocations).filter(k => savedLocations[k]).length;
+  document.getElementById('savedCountDisplay').textContent = `${savedNum} / ${locations.length}`;
 }
+
 function showToast(msg) {
-const t = document.getElementById('toast');
-t.textContent = msg;
-t.classList.add('show');
-setTimeout(() => t.classList.remove('show'), 2200);
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
 }
+
 function saveCurrentLocation() {
-savedLocations[activeLocation] = true;
-localStorage.setItem(SAVED_LOCS_KEY, JSON.stringify(savedLocations));
-showToast(✓ Saved ${activeLocation});
-const currentIndex = locations.indexOf(activeLocation);
-if (currentIndex < locations.length - 1) {
-activeLocation = locations[currentIndex + 1];
-document.getElementById('searchInput').value = '';
+  savedLocations[activeLocation] = true;
+  localStorage.setItem(SAVED_LOCS_KEY, JSON.stringify(savedLocations));
+  showToast(`✓ Saved ${activeLocation}`);
+
+  const currentIndex = locations.indexOf(activeLocation);
+  if (currentIndex < locations.length - 1) {
+    activeLocation = locations[currentIndex + 1];
+    document.getElementById('searchInput').value = '';
+  }
+  renderTabs();
+  renderTable();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-renderTabs();
-renderTable();
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+
 function resetAllData() {
-if (confirm('Clear all entered counts and reset saved location checkmarks?')) {
-counts = {};
-savedLocations = {};
-localStorage.removeItem(STORAGE_KEY);
-localStorage.removeItem(SAVED_LOCS_KEY);
-renderTabs();
-renderTable();
-showToast('All counts cleared');
+  if (confirm('Clear all entered counts and reset saved location checkmarks?')) {
+    counts = {};
+    savedLocations = {};
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(SAVED_LOCS_KEY);
+    renderTabs();
+    renderTable();
+    showToast('All counts cleared');
+  }
 }
-}
+
 function escapeCSV(val) {
-const str = String(val);
-if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-return "${str.replace(/"/g, '""')}";
+  const str = String(val);
+  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
 }
-return str;
-}
+
 function exportToGoogleDrive() {
-let csvRows = [
-["INVENTORY COUNT SHEET — HARVEY'S (FOOD & BEVERAGE)", '', '', '', '', ''],
-['Storage Location', 'Item', 'Pack / Unit', 'Each Price (CAD)', 'Count', 'Total Cost (CAD)']
-];
-let grandUnits = 0;
-let grandTotal = 0;
-const locStats = {};
-locations.forEach(l => locStats[l] = { lines: 0, units: 0, value: 0 });
-items.forEach(row => {
-const qty = parseFloat(counts[row.id]) || 0;
-const total = +(qty * row.price).toFixed(2);
-grandUnits += qty;
-grandTotal += total;
-locStats[row.location].lines += 1;
-locStats[row.location].units += qty;
-locStats[row.location].value += total;
-csvRows.push([
-escapeCSV(row.location),
-escapeCSV(row.item),
-escapeCSV(row.pack),
-row.price.toFixed(2),
-qty,
-total.toFixed(2)
-]);
-});
-csvRows.push(['OVERALL TOTAL', '', '', '', grandUnits, grandTotal.toFixed(2)]);
-csvRows.push([]);
-csvRows.push(["INVENTORY VALUE SUMMARY — HARVEY'S (FOOD & BEVERAGE)", '', '', '']);
-csvRows.push(['Storage Location', 'Line Items', 'Total Units Counted', 'Counted Inventory Value (CAD)']);
-locations.forEach(loc => {
-csvRows.push([
-escapeCSV(loc),
-locStats[loc].lines,
-locStats[loc].units,
-locStats[loc].value.toFixed(2)
-]);
-});
-csvRows.push(['OVERALL INVENTORY VALUE', items.length, grandUnits, grandTotal.toFixed(2)]);
-const csvContent = csvRows.map(r => r.join(',')).join('\n');
-const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-const url = URL.createObjectURL(blob);
-const dateStr = new Date().toISOString().slice(0, 10);
-const a = document.createElement('a');
-a.href = url;
-a.download = Harveys_Inventory_Count_${dateStr}.csv;
-document.body.appendChild(a);
-a.click();
-document.body.removeChild(a);
-URL.revokeObjectURL(url);
-document.getElementById('driveModal').classList.add('open');
+  let csvRows = [
+    ["INVENTORY COUNT SHEET — HARVEY'S (FOOD & BEVERAGE)", '', '', '', '', ''],
+    ['Storage Location', 'Item', 'Pack / Unit', 'Each Price (CAD)', 'Count', 'Total Cost (CAD)']
+  ];
+
+  let grandUnits = 0;
+  let grandTotal = 0;
+  const locStats = {};
+  locations.forEach(l => locStats[l] = { lines: 0, units: 0, value: 0 });
+
+  items.forEach(row => {
+    const qty = parseFloat(counts[row.id]) || 0;
+    const total = +(qty * row.price).toFixed(2);
+    grandUnits += qty;
+    grandTotal += total;
+
+    locStats[row.location].lines += 1;
+    locStats[row.location].units += qty;
+    locStats[row.location].value += total;
+
+    csvRows.push([
+      escapeCSV(row.location),
+      escapeCSV(row.item),
+      escapeCSV(row.pack),
+      row.price.toFixed(2),
+      qty,
+      total.toFixed(2)
+    ]);
+  });
+
+  csvRows.push(['OVERALL TOTAL', '', '', '', grandUnits, grandTotal.toFixed(2)]);
+  csvRows.push([]);
+  csvRows.push(["INVENTORY VALUE SUMMARY — HARVEY'S (FOOD & BEVERAGE)", '', '', '']);
+  csvRows.push(['Storage Location', 'Line Items', 'Total Units Counted', 'Counted Inventory Value (CAD)']);
+
+  locations.forEach(loc => {
+    csvRows.push([
+      escapeCSV(loc),
+      locStats[loc].lines,
+      locStats[loc].units,
+      locStats[loc].value.toFixed(2)
+    ]);
+  });
+
+  csvRows.push(['OVERALL INVENTORY VALUE', items.length, grandUnits, grandTotal.toFixed(2)]);
+
+  const csvContent = csvRows.map(r => r.join(',')).join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Harveys_Inventory_Count_${dateStr}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  document.getElementById('driveModal').classList.add('open');
 }
+
 function closeModal() {
-document.getElementById('driveModal').classList.remove('open');
+  document.getElementById('driveModal').classList.remove('open');
 }
+
 document.getElementById('searchInput').addEventListener('input', renderTable);
+
 renderTabs();
 renderTable();
+</script>
+</body>
+</html>
